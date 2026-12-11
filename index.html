@@ -21,6 +21,38 @@
             color:#0d6efd;
         }
 
+        .family-header{
+
+            background:#0056D2 !important;
+            color:white !important;
+        
+            font-weight:bold;
+            font-size:24px;
+        
+            text-align:center;
+        
+            padding:15px;
+        }
+
+            .subfamily-header{
+            
+                background:#28A745 !important;
+                color:white !important;
+            
+                font-weight:bold;
+                font-size:18px;
+            
+                text-align:center;
+            
+                padding:10px;
+            }
+            
+            .feature-row{
+            
+                background:#f1f5fb;
+                font-weight:bold;
+            }
+
         #searchBox{
             width:300px;
             padding:10px;
@@ -116,16 +148,36 @@ function createTable(data){
 
         for(let col = 0; col < data[row].length; col++){
 
-            if(row === 0){
-                html += "<th>" +
-                        (data[row][col] || "") +
-                        "</th>";
+            let value = data[row][col] || "";
+
+            let cellTag = row === 0 ? "th" : "td";
+
+            let cssClass = "";
+
+            if(typeof value === "string"){
+
+                let text = value.toLowerCase();
+
+                // Main Family Headers
+                if(text.includes("family")) {
+                    cssClass = "family-header";
+                }
+
+                // Sub Families
+                else if(
+                    text.includes("femtoclock") ||
+                    text.includes("versaclock") ||
+                    text.includes("versa 6") ||
+                    text.includes("versa 7") ||
+                    text.includes("versa 8") ||
+                    text.includes("phiclock") ||
+                    text.includes("clockmatrix")
+                ){
+                    cssClass = "subfamily-header";
+                }
             }
-            else{
-                html += "<td>" +
-                        (data[row][col] || "") +
-                        "</td>";
-            }
+
+            html += `<${cellTag} class="${cssClass}">${value}</${cellTag}>`;
         }
 
         html += "</tr>";
