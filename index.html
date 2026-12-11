@@ -1,294 +1,361 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Renesas Timing Product Selector</title>
 
 <style>
 
+:root{
+    --family:#dbeafe;
+    --subcategory:#ecfdf5;
+    --header:#f8fafc;
+    --border:#d1d5db;
+    --text:#1f2937;
+    --bg:#f9fafb;
+}
+
 *{
-    margin:0;
-    padding:0;
     box-sizing:border-box;
 }
 
 body{
-    font-family:'Segoe UI',sans-serif;
-    background:#f5f7fb;
+    margin:0;
+    font-family:Segoe UI,Tahoma,sans-serif;
+    background:var(--bg);
+    color:var(--text);
 }
 
 .header{
-    background:linear-gradient(135deg,#0052cc,#007bff);
-    color:white;
-    padding:40px;
+    background:white;
+    border-bottom:1px solid var(--border);
+    padding:25px;
     text-align:center;
-    box-shadow:0 4px 12px rgba(0,0,0,0.15);
 }
 
 .header h1{
-    font-size:42px;
-    margin-bottom:10px;
+    margin:0;
+    font-size:36px;
+    color:#2563eb;
 }
 
 .header p{
-    font-size:18px;
-    opacity:0.9;
+    margin-top:8px;
+    color:#6b7280;
 }
 
-.search-section{
-    padding:30px;
-    text-align:center;
-}
-
-#searchBox{
-
-    width:500px;
-    max-width:90%;
-
-    padding:15px;
-
-    border:none;
-    border-radius:10px;
-
-    font-size:16px;
-
-    box-shadow:0 2px 10px rgba(0,0,0,0.1);
-}
-
-.card-container{
-
-    display:grid;
-
-    grid-template-columns:
-    repeat(auto-fill,minmax(280px,1fr));
-
-    gap:25px;
-
-    padding:30px;
-
-}
-
-.product-card{
-
-    background:white;
-
-    border-radius:15px;
-
+.container{
     padding:25px;
-
-    box-shadow:
-    0 4px 15px rgba(0,0,0,0.08);
-
-    transition:0.3s;
-
-    border-top:5px solid #0d6efd;
 }
 
-.product-card:hover{
-
-    transform:translateY(-8px);
-
-    box-shadow:
-    0 10px 25px rgba(0,0,0,0.15);
-}
-
-.part-number{
-
-    font-size:24px;
-
-    font-weight:bold;
-
-    color:#0d6efd;
-
-    margin-bottom:10px;
-}
-
-.badge{
-
-    display:inline-block;
-
-    padding:6px 12px;
-
-    border-radius:25px;
-
-    font-size:13px;
-
-    color:white;
-
+.family-title{
+    background:var(--family);
+    border:1px solid #93c5fd;
+    border-radius:10px;
+    padding:15px;
+    font-size:28px;
+    font-weight:600;
+    margin-top:30px;
     margin-bottom:15px;
 }
 
-.femto{
-    background:#28a745;
-}
-
-.versa{
-    background:#ff9800;
-}
-
-.clockmatrix{
-    background:#9c27b0;
-}
-
-.spec{
-    margin:10px 0;
-    color:#444;
-}
-
-.spec b{
-    color:black;
-}
-
-.compare-btn{
-
-    width:100%;
-
-    margin-top:15px;
-
-    padding:12px;
-
-    border:none;
-
-    background:#0d6efd;
-
-    color:white;
-
+.subfamily-title{
+    background:var(--subcategory);
+    border:1px solid #86efac;
     border-radius:8px;
-
-    cursor:pointer;
-
-    font-weight:bold;
+    padding:12px;
+    font-size:22px;
+    font-weight:600;
+    margin-top:20px;
+    margin-bottom:10px;
 }
 
-.compare-btn:hover{
-    background:#0056d2;
+.table-container{
+    overflow-x:auto;
+    margin-bottom:30px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    min-width:700px;
+}
+
+th{
+    background:var(--header);
+    font-weight:600;
+}
+
+th,td{
+    border:1px solid var(--border);
+    padding:12px;
+    text-align:center;
+}
+
+th:first-child,
+td:first-child{
+    text-align:left;
+    font-weight:600;
+    background:#fafafa;
+    min-width:220px;
+}
+
+tr:hover{
+    background:#f8fbff;
 }
 
 </style>
-
 </head>
 
 <body>
 
 <div class="header">
-
     <h1>Renesas Timing Product Selector</h1>
-
-    <p>
-        Search, Compare and Explore Timing Products
-    </p>
-
+    <p>Complete Product Portfolio Comparison</p>
 </div>
 
-<div class="search-section">
+<div class="container">
 
-    <input
-    type="text"
-    id="searchBox"
-    placeholder="Search product by part number...">
+<div class="family-title">Femtoclock Family</div>
 
+<div class="subfamily-title">Femtoclock 2</div>
+
+<div class="table-container">
+<table>
+<tr>
+<th>Features</th>
+<th>RC22504A</th>
+<th>RC32504A</th>
+<th>RC32508A</th>
+<th>RC22514A</th>
+<th>RC32514A</th>
+</tr>
+<tr><td>No of diff outputs</td><td>4</td><td>4</td><td>8</td><td>4</td><td>4</td></tr>
+<tr><td>Jitter(fs)</td><td>72</td><td>72</td><td>67</td><td>72</td><td>105</td></tr>
+<tr><td>No of diff clock inputs</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>Package type</td><td>QFN</td><td>QFN</td><td>QFN</td><td>QFN</td><td>QFN</td></tr>
+<tr><td>Package</td><td>4x4 24-QFN</td><td>4x4 24-QFN</td><td>7x7 48-QFN</td><td>4x4 28-QFN</td><td>4x4 28-QFN</td></tr>
+<tr><td>No of DPLLs</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>Integrated crystal</td><td>No</td><td>No</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+</table>
 </div>
 
-<div class="card-container">
+<div class="subfamily-title">Femtoclock 3</div>
 
-    <div class="product-card">
+<div class="table-container">
+<table>
+<tr>
+<th>Features</th>
+<th>RC22308A</th>
+<th>RC32308A</th>
+<th>RC22312A</th>
+<th>RC32312A</th>
+</tr>
+<tr><td>No of diff outputs</td><td>8</td><td>8</td><td>12</td><td>12</td></tr>
+<tr><td>Jitter(fs)</td><td>51</td><td>51</td><td>51</td><td>51</td></tr>
+<tr><td>No of diff clock inputs</td><td>0</td><td>3</td><td>0</td><td>4</td></tr>
+<tr><td>Package type</td><td>QFN</td><td>QFN</td><td>QFN</td><td>QFN</td></tr>
+<tr><td>Package</td><td>7x7 48-QFN</td><td>7x7 48-QFN</td><td>9x9 64-QFN</td><td>9x9 64-QFN</td></tr>
+<tr><td>No of DPLLs</td><td>0</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>Integrated crystal</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
+</table>
+</div>
 
-        <div class="part-number">
-            RC22504A
-        </div>
+<div class="subfamily-title">Femtoclock 3 Wireless</div>
 
-        <span class="badge femto">
-            FemtoClock 2
-        </span>
+<div class="table-container">
+<table>
+<tr>
+<th>Features</th>
+<th>RC38108A1</th>
+<th>RC38108A2</th>
+<th>RC38208A1</th>
+<th>RC38208A2</th>
+<th>RC38112A1</th>
+<th>RC38112A2</th>
+<th>RC38312A1</th>
+<th>RC38312A2</th>
+</tr>
+<tr><td>No of diff outputs</td><td>8</td><td>8</td><td>8</td><td>8</td><td>12</td><td>12</td><td>12</td><td>12</td></tr>
+<tr><td>Jitter(fs)</td><td>62</td><td>62</td><td>62</td><td>62</td><td>62</td><td>62</td><td>62</td><td>62</td></tr>
+<tr><td>No of diff clock inputs</td><td>2</td><td>2</td><td>2</td><td>2</td><td>4</td><td>4</td><td>4</td><td>4</td></tr>
+<tr><td>Package type</td><td>BGA</td><td>BGA</td><td>BGA</td><td>BGA</td><td>BGA</td><td>BGA</td><td>BGA</td><td>BGA</td></tr>
+<tr><td>No of DPLLs</td><td>1</td><td>1</td><td>2</td><td>2</td><td>1</td><td>1</td><td>3</td><td>3</td></tr>
+<tr><td>Integrated crystal</td><td>No</td><td>No</td><td>No</td><td>No</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
+<tr><td>VCO frequency range</td><td>9.8-10.35 GHz</td><td>9.25-9.85 GHz</td><td>9.8-10.35 GHz</td><td>9.25-9.85 GHz</td><td>9.8-10.35 GHz</td><td>9.25-9.85 GHz</td><td>9.8-10.35 GHz</td><td>9.25-9.85 GHz</td></tr>
+</table>
+</div>
 
-        <div class="spec">
-            <b>Outputs:</b> 4
-        </div>
+<div class="subfamily-title">Femtoclock 4</div>
 
-        <div class="spec">
-            <b>Jitter:</b> 72 fs
-        </div>
+<div class="table-container">
+<table>
+<tr>
+<th>Features</th>
+<th>RC32412A1</th>
+<th>RC32412A2</th>
+<th>RC32418A1</th>
+<th>RC32418A2</th>
+</tr>
+<tr><td>No of diff outputs</td><td>12</td><td>12</td><td>18</td><td>18</td></tr>
+<tr><td>Jitter(fs)</td><td>54</td><td>54</td><td>54</td><td>54</td></tr>
+<tr><td>No of diff clock inputs</td><td>4</td><td>4</td><td>4</td><td>4</td></tr>
+<tr><td>Package type</td><td>BGA</td><td>BGA</td><td>BGA</td><td>BGA</td></tr>
+<tr><td>No of DPLLs</td><td>2</td><td>2</td><td>2</td><td>2</td></tr>
+<tr><td>Integrated crystal</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
+</table>
+</div>
 
-        <div class="spec">
-            <b>DPLLs:</b> 0
-        </div>
+<div class="subfamily-title">Femtoclock 4 Wireless</div>
 
-        <div class="spec">
-            <b>Package:</b> QFN
-        </div>
+<div class="table-container">
+<table>
+<tr>
+<th>Features</th>
+<th>RC38412A1</th>
+<th>RC38412A2</th>
+<th>RC38616A1</th>
+<th>RC38616A2</th>
+</tr>
+<tr><td>No of diff outputs</td><td>12</td><td>12</td><td>18</td><td>18</td></tr>
+<tr><td>Jitter(fs)</td><td>54</td><td>54</td><td>54</td><td>54</td></tr>
+<tr><td>No of diff clock inputs</td><td>4</td><td>4</td><td>6</td><td>6</td></tr>
+<tr><td>No of DPLLs</td><td>4</td><td>4</td><td>6</td><td>6</td></tr>
+<tr><td>Integrated crystal</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
+</table>
+</div>
 
-        <button class="compare-btn">
-            Compare
-        </button>
+<div class="family-title">Versaclock Family</div>
 
-    </div>
+<div class="subfamily-title">Versa 3S</div>
 
-    <div class="product-card">
+<div class="table-container">
+<table>
+<tr>
+<th>Features</th>
+<th>5P35021</th>
+<th>5P35023</th>
+<th>5L35021</th>
+<th>5L35023</th>
+<th>5X35023</th>
+</tr>
+<tr><td>No of diff outputs</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td></tr>
+<tr><td>No of single ended outputs</td><td>1</td><td>3</td><td>1</td><td>3</td><td>3</td></tr>
+<tr><td>Jitter(fs)</td><td>1100</td><td>1100</td><td>1500</td><td>1500</td><td>1570</td></tr>
+<tr><td>PCIe Gen</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td></tr>
+</table>
+</div>
 
-        <div class="part-number">
-            RC32508A
-        </div>
+<div class="subfamily-title">Versa 6E</div>
 
-        <span class="badge femto">
-            FemtoClock 2
-        </span>
+<div class="table-container">
+<table>
+<tr>
+<th>Features</th>
+<th>5P49V60B</th>
+<th>5P49V6965A</th>
+<th>5P49V6967A</th>
+<th>5P49V6968A</th>
+<th>5P49V6975A</th>
+</tr>
+<tr><td>No of outputs</td><td>4</td><td>4</td><td>3</td><td>3</td><td>4</td></tr>
+<tr><td>Additional LP HCSL outputs</td><td>0</td><td>0</td><td>4</td><td>8</td><td>0</td></tr>
+<tr><td>Jitter(fs)</td><td>500</td><td>500</td><td>600</td><td>500</td><td>500</td></tr>
+<tr><td>PCIe Gen(SSC On)</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td></tr>
+<tr><td>PCIe Gen(SSC Off)</td><td>Unspecified</td><td>5</td><td>5</td><td>5</td><td>5</td></tr>
+</table>
+</div>
 
-        <div class="spec">
-            <b>Outputs:</b> 8
-        </div>
+<div class="subfamily-title">PhiClock</div>
 
-        <div class="spec">
-            <b>Jitter:</b> 67 fs
-        </div>
+<div class="table-container">
+<table>
+<tr>
+<th>Features</th>
+<th>9FGV1001C</th>
+<th>9FGV1001CQ</th>
+<th>9FGV1002C</th>
+<th>9FGV1002CQ</th>
+<th>9FGV1004C</th>
+<th>9FGV1004CQ</th>
+<th>9FGV1005C</th>
+<th>9FGV1005CQ</th>
+<th>9FGV1006C</th>
+<th>9FGV1006CQ</th>
+<th>9FGV1008C</th>
+<th>9FGV1008CQ</th>
+</tr>
+<tr><td>No of outputs</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td></tr>
+<tr><td>REF outputs</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>PCIe Gen</td><td>5</td><td>5</td><td>7</td><td>7</td><td>4</td><td>4</td><td>5</td><td>5</td><td>7</td><td>7</td><td>4</td><td>4</td></tr>
+</table>
+</div>
 
-        <div class="spec">
-            <b>DPLLs:</b> 1
-        </div>
+<div class="subfamily-title">Versa 7</div>
 
-        <div class="spec">
-            <b>Package:</b> QFN
-        </div>
+<div class="table-container">
+<table>
+<tr>
+<th>Features</th>
+<th>RC21005BQ</th>
+<th>RC21008B</th>
+<th>RC21008BQ</th>
+<th>RC21012B</th>
+<th>RC21012BQ</th>
+<th>RC31005BQ</th>
+<th>RC31008B</th>
+<th>RC31008BQ</th>
+<th>RC31012B</th>
+<th>RC31012BQ</th>
+</tr>
+<tr><td>No of outputs</td><td>5</td><td>8</td><td>8</td><td>12</td><td>12</td><td>5</td><td>8</td><td>8</td><td>12</td><td>12</td></tr>
+<tr><td>Jitter(fs)</td><td>169</td><td>169</td><td>169</td><td>169</td><td>169</td><td>169</td><td>169</td><td>169</td><td>169</td><td>169</td></tr>
+<tr><td>No of DPLLs</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>PCIe Gen</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td></tr>
+</table>
+</div>
 
-        <button class="compare-btn">
-            Compare
-        </button>
+<div class="subfamily-title">Versa 8</div>
 
-    </div>
+<div class="table-container">
+<table>
+<tr>
+<th>Features</th>
+<th>RC31305A</th>
+<th>RC31309A</th>
+<th>RC31312A</th>
+<th>RC31312AQ</th>
+</tr>
+<tr><td>No of outputs</td><td>5</td><td>9</td><td>12</td><td>12</td></tr>
+<tr><td>Jitter(fs)</td><td>98</td><td>98</td><td>98</td><td>98</td></tr>
+<tr><td>No of DPLLs</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>PCIe Gen</td><td>7</td><td>7</td><td>7</td><td>7</td></tr>
+</table>
+</div>
 
-    <div class="product-card">
+<div class="family-title">ClockMatrix Family</div>
 
-        <div class="part-number">
-            8A34002
-        </div>
-
-        <span class="badge clockmatrix">
-            ClockMatrix
-        </span>
-
-        <div class="spec">
-            <b>Outputs:</b> 8
-        </div>
-
-        <div class="spec">
-            <b>Jitter:</b> 112 fs
-        </div>
-
-        <div class="spec">
-            <b>DPLLs:</b> 4
-        </div>
-
-        <div class="spec">
-            <b>Package:</b> QFN
-        </div>
-
-        <button class="compare-btn">
-            Compare
-        </button>
-
-    </div>
+<div class="table-container">
+<table>
+<tr>
+<th>Features</th>
+<th>8A34001</th>
+<th>8A34002</th>
+<th>8A34003</th>
+<th>8A34004</th>
+<th>8A34005</th>
+<th>RC38612</th>
+<th>RC32614</th>
+</tr>
+<tr><td>No of diff outputs</td><td>12</td><td>8</td><td>4</td><td>4</td><td>12</td><td>12</td><td>14</td></tr>
+<tr><td>Jitter(fs)</td><td>112</td><td>112</td><td>112</td><td>112</td><td>&lt;150</td><td>&lt;150</td><td>88</td></tr>
+<tr><td>No of diff clock inputs</td><td>8</td><td>7</td><td>2</td><td>2</td><td>2</td><td>5</td><td>4</td></tr>
+<tr><td>No of DPLLs</td><td>8</td><td>4</td><td>4</td><td>2</td><td>4</td><td>6</td><td>6</td></tr>
+<tr><td>Integrated crystal</td><td>No</td><td>No</td><td>No</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
+</table>
+</div>
 
 </div>
 
