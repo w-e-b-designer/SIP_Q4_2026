@@ -2,230 +2,295 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Renesas Timing Product Database</title>
+<title>Renesas Timing Product Selector</title>
 
-    <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+<style>
 
-    <style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
 
-        body{
-            font-family:Arial, sans-serif;
-            margin:20px;
-            background:#f5f7fa;
-        }
+body{
+    font-family:'Segoe UI',sans-serif;
+    background:#f5f7fb;
+}
 
-        h1{
-            color:#0d6efd;
-        }
+.header{
+    background:linear-gradient(135deg,#0052cc,#007bff);
+    color:white;
+    padding:40px;
+    text-align:center;
+    box-shadow:0 4px 12px rgba(0,0,0,0.15);
+}
 
-        .family-header{
+.header h1{
+    font-size:42px;
+    margin-bottom:10px;
+}
 
-            background:#0056D2 !important;
-            color:white !important;
-        
-            font-weight:bold;
-            font-size:24px;
-        
-            text-align:center;
-        
-            padding:15px;
-        }
+.header p{
+    font-size:18px;
+    opacity:0.9;
+}
 
-            .subfamily-header{
-            
-                background:#28A745 !important;
-                color:white !important;
-            
-                font-weight:bold;
-                font-size:18px;
-            
-                text-align:center;
-            
-                padding:10px;
-            }
-            
-            .feature-row{
-            
-                background:#f1f5fb;
-                font-weight:bold;
-            }
+.search-section{
+    padding:30px;
+    text-align:center;
+}
 
-        #searchBox{
-            width:300px;
-            padding:10px;
-            margin-bottom:15px;
-            border:1px solid #ccc;
-            border-radius:5px;
-        }
+#searchBox{
 
-        table{
-            width:100%;
-            border-collapse:collapse;
-            background:white;
-        }
+    width:500px;
+    max-width:90%;
 
-        th{
-            background:#0d6efd;
-            color:white;
-            padding:10px;
-            position:sticky;
-            top:0;
-        }
+    padding:15px;
 
-        td{
-            border:1px solid #ddd;
-            padding:8px;
-        }
+    border:none;
+    border-radius:10px;
 
-        tr:nth-child(even){
-            background:#f8f9fa;
-        }
+    font-size:16px;
 
-        tr:hover{
-            background:#eaf3ff;
-        }
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
 
-        .table-container{
-            overflow:auto;
-            max-height:80vh;
-            border:1px solid #ddd;
-        }
+.card-container{
 
-    </style>
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fill,minmax(280px,1fr));
+
+    gap:25px;
+
+    padding:30px;
+
+}
+
+.product-card{
+
+    background:white;
+
+    border-radius:15px;
+
+    padding:25px;
+
+    box-shadow:
+    0 4px 15px rgba(0,0,0,0.08);
+
+    transition:0.3s;
+
+    border-top:5px solid #0d6efd;
+}
+
+.product-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:
+    0 10px 25px rgba(0,0,0,0.15);
+}
+
+.part-number{
+
+    font-size:24px;
+
+    font-weight:bold;
+
+    color:#0d6efd;
+
+    margin-bottom:10px;
+}
+
+.badge{
+
+    display:inline-block;
+
+    padding:6px 12px;
+
+    border-radius:25px;
+
+    font-size:13px;
+
+    color:white;
+
+    margin-bottom:15px;
+}
+
+.femto{
+    background:#28a745;
+}
+
+.versa{
+    background:#ff9800;
+}
+
+.clockmatrix{
+    background:#9c27b0;
+}
+
+.spec{
+    margin:10px 0;
+    color:#444;
+}
+
+.spec b{
+    color:black;
+}
+
+.compare-btn{
+
+    width:100%;
+
+    margin-top:15px;
+
+    padding:12px;
+
+    border:none;
+
+    background:#0d6efd;
+
+    color:white;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    font-weight:bold;
+}
+
+.compare-btn:hover{
+    background:#0056d2;
+}
+
+</style>
 
 </head>
 
 <body>
 
-<h1>Renesas Timing Product Database</h1>
+<div class="header">
 
-<input
-type="text"
-id="searchBox"
-placeholder="Search Product..."
-onkeyup="filterTable()">
+    <h1>Renesas Timing Product Selector</h1>
 
-<div class="table-container">
-    <div id="tableContainer"></div>
+    <p>
+        Search, Compare and Explore Timing Products
+    </p>
+
 </div>
 
-<script>
+<div class="search-section">
 
-let globalTable;
+    <input
+    type="text"
+    id="searchBox"
+    placeholder="Search product by part number...">
 
-fetch('Base_file.xlsx')
-.then(response => response.arrayBuffer())
-.then(data => {
+</div>
 
-    const workbook =
-    XLSX.read(data, { type: 'array' });
+<div class="card-container">
 
-    const sheetName =
-    workbook.SheetNames[0];
+    <div class="product-card">
 
-    const worksheet =
-    workbook.Sheets[sheetName];
+        <div class="part-number">
+            RC22504A
+        </div>
 
-    const json =
-    XLSX.utils.sheet_to_json(
-        worksheet,
-        { header: 1 }
-    );
+        <span class="badge femto">
+            FemtoClock 2
+        </span>
 
-    createTable(json);
-});
+        <div class="spec">
+            <b>Outputs:</b> 4
+        </div>
 
-function createTable(data){
+        <div class="spec">
+            <b>Jitter:</b> 72 fs
+        </div>
 
-    let html = "<table id='excelTable'>";
+        <div class="spec">
+            <b>DPLLs:</b> 0
+        </div>
 
-    for(let row = 0; row < data.length; row++){
+        <div class="spec">
+            <b>Package:</b> QFN
+        </div>
 
-        html += "<tr>";
+        <button class="compare-btn">
+            Compare
+        </button>
 
-        for(let col = 0; col < data[row].length; col++){
+    </div>
 
-            let value = data[row][col] || "";
+    <div class="product-card">
 
-            let cellTag = row === 0 ? "th" : "td";
+        <div class="part-number">
+            RC32508A
+        </div>
 
-            let cssClass = "";
+        <span class="badge femto">
+            FemtoClock 2
+        </span>
 
-            if(typeof value === "string"){
+        <div class="spec">
+            <b>Outputs:</b> 8
+        </div>
 
-                let text = value.toLowerCase();
+        <div class="spec">
+            <b>Jitter:</b> 67 fs
+        </div>
 
-                // Main Family Headers
-                if(text.includes("family")) {
-                    cssClass = "family-header";
-                }
+        <div class="spec">
+            <b>DPLLs:</b> 1
+        </div>
 
-                // Sub Families
-                else if(
-                    text.includes("femtoclock") ||
-                    text.includes("versaclock") ||
-                    text.includes("versa 6") ||
-                    text.includes("versa 7") ||
-                    text.includes("versa 8") ||
-                    text.includes("phiclock") ||
-                    text.includes("clockmatrix")
-                ){
-                    cssClass = "subfamily-header";
-                }
-            }
+        <div class="spec">
+            <b>Package:</b> QFN
+        </div>
 
-            html += `<${cellTag} class="${cssClass}">${value}</${cellTag}>`;
-        }
+        <button class="compare-btn">
+            Compare
+        </button>
 
-        html += "</tr>";
-    }
+    </div>
 
-    html += "</table>";
+    <div class="product-card">
 
-    document.getElementById("tableContainer").innerHTML = html;
+        <div class="part-number">
+            8A34002
+        </div>
 
-    globalTable =
-    document.getElementById("excelTable");
-}
+        <span class="badge clockmatrix">
+            ClockMatrix
+        </span>
 
-function filterTable(){
+        <div class="spec">
+            <b>Outputs:</b> 8
+        </div>
 
-    let input =
-    document.getElementById("searchBox")
-    .value
-    .toUpperCase();
+        <div class="spec">
+            <b>Jitter:</b> 112 fs
+        </div>
 
-    let rows =
-    globalTable.getElementsByTagName("tr");
+        <div class="spec">
+            <b>DPLLs:</b> 4
+        </div>
 
-    for(let i = 1; i < rows.length; i++){
+        <div class="spec">
+            <b>Package:</b> QFN
+        </div>
 
-        let cells =
-        rows[i].getElementsByTagName("td");
+        <button class="compare-btn">
+            Compare
+        </button>
 
-        let found = false;
+    </div>
 
-        for(let j = 0; j < cells.length; j++){
-
-            if(
-                cells[j].innerText
-                .toUpperCase()
-                .includes(input)
-            ){
-                found = true;
-                break;
-            }
-        }
-
-        rows[i].style.display =
-        found ? "" : "none";
-    }
-}
-
-</script>
+</div>
 
 </body>
 </html>
